@@ -1,0 +1,36 @@
+<header class="flex flex-col lg:h-31">
+  <div class="page-container flex min-h-16 flex-1 items-center justify-between gap-4 py-2">
+    <a routerLink="/" class="flex items-center gap-3 rounded-md" [attr.aria-label]="'header.homeLink' | translate">
+      <span class="text-2xl leading-none font-extrabold tracking-tight lowercase">betlive</span>
+      <span
+        class="hidden border-s border-line ps-3 text-[10px] leading-tight font-semibold tracking-widest text-fg-muted uppercase sm:block"
+      >
+        {{ 'header.taglineLine1' | translate }}<br />{{ 'header.taglineLine2' | translate }}
+      </span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <!-- Inline login on wide screens -->
+      <app-login-form class="hidden lg:block" />
+
+      <!-- Compact login on small screens -->
+      <a
+        routerLink="/login"
+        class="flex h-9 items-center rounded-pill bg-success px-4 text-xs font-bold uppercase transition-colors hover:bg-success-hover lg:hidden"
+      >
+        {{ 'header.auth.login' | translate }}
+      </a>
+
+      <a
+        routerLink="/register"
+        class="flex h-9 items-center rounded-pill bg-surface-hover px-4 text-xs font-bold uppercase transition-colors hover:bg-surface-active"
+      >
+        {{ 'header.register' | translate }}
+      </a>
+
+      <app-language-switcher />
+    </div>
+  </div>
+
+  <app-main-nav [promotionsCount]="8" />
+</header>

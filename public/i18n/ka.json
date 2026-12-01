@@ -1,0 +1,69 @@
+{
+  "common": {
+    "skipToContent": "მთავარ შიგთავსზე გადასვლა"
+  },
+  "header": {
+    "homeLink": "betlive — მთავარი გვერდი",
+    "taglineLine1": "ყველაფერი",
+    "taglineLine2": "თამაშია",
+    "register": "რეგისტრაცია",
+    "language": "ენა",
+    "auth": {
+      "formLabel": "ავტორიზაცია",
+      "username": "მომხმარებლის სახელი",
+      "usernamePlaceholder": "სახელი",
+      "password": "პაროლი",
+      "passwordPlaceholder": "პაროლი",
+      "showPassword": "პაროლის ჩვენება",
+      "hidePassword": "პაროლის დამალვა",
+      "forgotPassword": "დაგავიწყდა პაროლი?",
+      "login": "შესვლა",
+      "errors": {
+        "required": "აუცილებელი ველი"
+      }
+    },
+    "nav": {
+      "label": "მთავარი ნავიგაცია",
+      "sports": "სპორტი",
+      "live": "Live",
+      "slots": "სლოტი",
+      "casino": "კაზინო",
+      "alphajet": "AlphaJet",
+      "miniGames": "მინი თამაშები",
+      "tableGames": "სამაგიდო",
+      "poker": "პოკერი",
+      "promotions": "აქციები",
+      "activePromotions": "აქტიური აქცია",
+      "new": "New"
+    }
+  },
+  "footer": {
+    "paymentMethods": "გადახდის მეთოდები",
+    "infoNav": "დამატებითი ინფორმაცია",
+    "partners": "პარტნიორები",
+    "links": {
+      "about": "ჩვენ შესახებ",
+      "terms": "წესები და პირობები",
+      "privacy": "კონფიდენციალურობა",
+      "regulation": "რეგულაცია 25/18+",
+      "cashdesks": "სალაროები",
+      "contact": "კონტაქტი"
+    },
+    "contact": {
+      "phoneLabel": "კონტაქტი",
+      "chatLabel": "მოგვწერე",
+      "chatText": "Live ჩატში"
+    },
+    "partnerNames": {
+      "gff": "საქართველოს ფეხბურთის ფედერაცია",
+      "dinamo": "საფეხბურთო კლუბი „დინამო თბილისი“",
+      "basketballLeague": "betlive კალათბურთის საჩემპიონატო ლიგა",
+      "racing": "betlive RACING SEASON"
+    },
+    "legal": {
+      "ageLimit": "მხოლოდ 25 წლის ზემოთ",
+      "copyright": "ყველა უფლება დაცულია",
+      "licenses": "ლიცენზიის ნომრები დაემატება"
+    }
+  }
+}

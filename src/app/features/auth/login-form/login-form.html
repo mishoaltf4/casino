@@ -1,0 +1,73 @@
+<form
+  [formRoot]="loginForm"
+  [attr.aria-label]="'header.auth.formLabel' | translate"
+  class="flex items-center gap-2"
+>
+  <div>
+    <label for="login-username" class="sr-only">{{ 'header.auth.username' | translate }}</label>
+    <input
+      id="login-username"
+      type="text"
+      autocomplete="username"
+      [placeholder]="'header.auth.usernamePlaceholder' | translate"
+      [formField]="loginForm.username"
+      [attr.aria-invalid]="loginForm.username().touched() && loginForm.username().invalid()"
+      aria-describedby="login-username-error"
+      class="h-9 w-32 rounded-pill border border-line bg-page px-4 text-xs text-fg transition-colors placeholder:text-fg-muted hover:border-surface-active focus:border-fg-subtle focus:outline-none aria-invalid:border-danger xl:w-36"
+    />
+    <span id="login-username-error" class="sr-only">
+      @if (loginForm.username().touched()) {
+        @for (error of loginForm.username().errors(); track error.kind) {
+          {{ 'header.auth.errors.' + error.kind | translate }}
+        }
+      }
+    </span>
+  </div>
+
+  <div class="relative">
+    <div class="relative">
+      <label for="login-password" class="sr-only">{{ 'header.auth.password' | translate }}</label>
+      <input
+        id="login-password"
+        autocomplete="current-password"
+        [placeholder]="'header.auth.passwordPlaceholder' | translate"
+        [type]="passwordVisible() ? 'text' : 'password'"
+        [formField]="loginForm.password"
+        [attr.aria-invalid]="loginForm.password().touched() && loginForm.password().invalid()"
+        aria-describedby="login-password-error"
+        class="h-9 w-32 rounded-pill border border-line bg-page ps-4 pe-9 text-xs text-fg transition-colors placeholder:text-fg-muted hover:border-surface-active focus:border-fg-subtle focus:outline-none aria-invalid:border-danger xl:w-36"
+      />
+      <button
+        type="button"
+        class="absolute inset-y-0 end-0 flex w-9 items-center justify-center rounded-e-pill text-fg-muted hover:text-fg"
+        [attr.aria-label]="(passwordVisible() ? 'header.auth.hidePassword' : 'header.auth.showPassword') | translate"
+        [attr.aria-pressed]="passwordVisible()"
+        (click)="togglePasswordVisibility()"
+      >
+        <app-icon [name]="passwordVisible() ? 'eye' : 'eye-off'" [size]="15" />
+      </button>
+      <span id="login-password-error" class="sr-only">
+        @if (loginForm.password().touched()) {
+          @for (error of loginForm.password().errors(); track error.kind) {
+            {{ 'header.auth.errors.' + error.kind | translate }}
+          }
+        }
+      </span>
+    </div>
+    <!-- Out of flow so the inputs stay vertically centred with the other header controls -->
+    <a
+      routerLink="/password-recovery"
+      class="absolute end-1 top-full mt-1.5 text-[11px] leading-none whitespace-nowrap text-fg-muted underline-offset-2 hover:text-fg hover:underline"
+    >
+      {{ 'header.auth.forgotPassword' | translate }}
+    </a>
+  </div>
+
+  <button
+    type="submit"
+    [disabled]="loginForm().submitting()"
+    class="h-9 rounded-pill bg-success px-5 text-xs font-bold text-fg uppercase transition-colors hover:bg-success-hover disabled:opacity-60"
+  >
+    {{ 'header.auth.login' | translate }}
+  </button>
+</form>

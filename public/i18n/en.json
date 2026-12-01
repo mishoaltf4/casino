@@ -1,0 +1,69 @@
+{
+  "common": {
+    "skipToContent": "Skip to main content"
+  },
+  "header": {
+    "homeLink": "betlive — home page",
+    "taglineLine1": "Everything",
+    "taglineLine2": "is a game",
+    "register": "Register",
+    "language": "Language",
+    "auth": {
+      "formLabel": "Sign in",
+      "username": "Username",
+      "usernamePlaceholder": "Username",
+      "password": "Password",
+      "passwordPlaceholder": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "forgotPassword": "Forgot password?",
+      "login": "Log in",
+      "errors": {
+        "required": "This field is required"
+      }
+    },
+    "nav": {
+      "label": "Main navigation",
+      "sports": "Sports",
+      "live": "Live",
+      "slots": "Slots",
+      "casino": "Casino",
+      "alphajet": "AlphaJet",
+      "miniGames": "Mini games",
+      "tableGames": "Table games",
+      "poker": "Poker",
+      "promotions": "Promotions",
+      "activePromotions": "active promotions",
+      "new": "New"
+    }
+  },
+  "footer": {
+    "paymentMethods": "Payment methods",
+    "infoNav": "More information",
+    "partners": "Partners",
+    "links": {
+      "about": "About us",
+      "terms": "Terms and conditions",
+      "privacy": "Privacy",
+      "regulation": "Regulation 25/18+",
+      "cashdesks": "Cash desks",
+      "contact": "Contact"
+    },
+    "contact": {
+      "phoneLabel": "Contact",
+      "chatLabel": "Write to us",
+      "chatText": "in Live chat"
+    },
+    "partnerNames": {
+      "gff": "Georgian Football Federation",
+      "dinamo": "Football Club \"Dinamo Tbilisi\"",
+      "basketballLeague": "betlive Basketball Championship League",
+      "racing": "betlive RACING SEASON"
+    },
+    "legal": {
+      "ageLimit": "Only for ages 25 and over",
+      "copyright": "All rights reserved",
+      "licenses": "License numbers will be added"
+    }
+  }
+}

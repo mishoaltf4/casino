@@ -1,0 +1,97 @@
+<footer>
+  <!-- Payment methods -->
+  <section aria-labelledby="footer-payments" class="border-b border-line">
+    <h2 id="footer-payments" class="sr-only">{{ 'footer.paymentMethods' | translate }}</h2>
+    <ul class="page-container flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
+      @for (method of content.paymentMethods; track method) {
+        <li class="text-sm font-bold tracking-wide text-fg-subtle">{{ method }}</li>
+      }
+    </ul>
+  </section>
+
+  <!-- Links & contact -->
+  <div class="border-b border-line">
+    <div
+      class="page-container flex flex-col gap-6 py-6 md:flex-row md:items-center md:justify-between"
+    >
+      <nav [attr.aria-label]="'footer.infoNav' | translate">
+        <ul class="flex flex-wrap gap-x-1 gap-y-2">
+          @for (link of content.links; track link.path; let last = $last) {
+            <li class="flex items-center">
+              <a
+                [routerLink]="link.path"
+                class="px-2 py-1 text-xs text-fg-muted transition-colors hover:text-fg"
+              >
+                {{ link.labelKey | translate }}
+              </a>
+              @if (!last) {
+                <span class="h-3 w-px bg-line" aria-hidden="true"></span>
+              }
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <a
+          [href]="content.contact.phoneHref"
+          class="flex items-center gap-3 rounded-lg text-xs transition-colors hover:text-fg"
+        >
+          <span class="grid size-9 place-items-center rounded-full bg-surface-raised text-fg-muted">
+            <app-icon name="phone" [size]="15" />
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="text-fg-muted">{{ 'footer.contact.phoneLabel' | translate }}</span>
+            <span class="font-semibold">{{ content.contact.phoneDisplay }}</span>
+          </span>
+        </a>
+
+        <button type="button" class="flex items-center gap-3 rounded-lg text-start text-xs">
+          <span class="grid size-9 place-items-center rounded-full bg-surface-raised text-fg-muted">
+            <app-icon name="chat" [size]="15" />
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="text-fg-muted">{{ 'footer.contact.chatLabel' | translate }}</span>
+            <span class="font-semibold">{{ 'footer.contact.chatText' | translate }}</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partners -->
+  <section aria-labelledby="footer-partners" class="border-b border-line">
+    <h2 id="footer-partners" class="sr-only">{{ 'footer.partners' | translate }}</h2>
+    <ul class="page-container grid grid-cols-2 gap-4 py-5 md:grid-cols-4">
+      @for (partner of content.partners; track partner.id) {
+        <li class="flex items-center gap-3">
+          <span
+            class="grid size-9 shrink-0 place-items-center rounded-full bg-surface-raised text-[10px] font-bold text-fg-muted"
+            aria-hidden="true"
+          >
+            {{ partner.initials }}
+          </span>
+          <span class="text-[11px] leading-snug text-fg-muted">{{ partner.nameKey | translate }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- Legal -->
+  <div class="page-container flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-3">
+      <span
+        class="grid size-9 shrink-0 place-items-center rounded-full border-2 border-fg-subtle text-[11px] font-bold"
+        role="img"
+        [attr.aria-label]="'footer.legal.ageLimit' | translate"
+      >
+        {{ content.ageLimit }}
+      </span>
+      <p class="text-[11px] leading-snug text-fg-muted">
+        © betlive. {{ 'footer.legal.copyright' | translate }}.<br />
+        {{ 'footer.legal.licenses' | translate }}
+      </p>
+    </div>
+    <p class="text-lg font-extrabold tracking-tight lowercase text-fg-subtle">betlive</p>
+  </div>
+</footer>
